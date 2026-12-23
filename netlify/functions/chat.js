@@ -1,6 +1,4 @@
 
-const { GoogleGenerativeAI } = require("@google/generative-ai");
-
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") {
     return { statusCode: 405, body: "Method Not Allowed" };
@@ -12,28 +10,47 @@ exports.handler = async (event) => {
       return {
         statusCode: 200,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ reply: "Aviso: A chave GEMINI_API_KEY não foi encontrada no Netlify." })
+        body: JSON.stringify({ reply: "Aviso: Chave GEMINI_API_KEY não configurada no Netlify." })
       };
     }
 
     const { message } = JSON.parse(event.body || "{}");
-    const genAI = new GoogleGenerativeAI(apiKey);
-    const model = genAI.getGenerativeModel({
-      model: "gemini-2.5-flash",
-      systemInstruction: "Tu és a EVA VITÓRIA AI, a assistente inteligente da Marca Vitória em Angola. Responde a qualquer pergunta de forma clara, simpática e completa em português, incluindo dúvidas gerais, negócios, estudos e línguas nacionais de Angola (Kimbundu, Umbundu, Kikongo, Cokwe, etc.)."
+    const host = "https://googleapis.com";
+    const path = "/v1beta/models/gemini-2.5-flash:generateContent?key=";
+    const url = "https://" + host + path + apiKey;
+
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        systemInstruction: {
+          parts: [{ text: "Tu és a EVA VITÓRIA AI, a assistente inteligente da Marca Vitória em Angola. Responde a qualquer pergunta de forma clara, simpática e completa em português, incluindo dúvidas gerais, negócios, estudos e línguas nacionais de Angola (Kimbundu, Umbundu, Kikongo, Cokwe, etc.)." }]
+        },
+        contents: [{ role: "user", parts: [{ text: message }] }]
+      })
     });
 
-    const result = await model.generateContent(message);
+    const data = await response.json();
+    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+    if (!reply) {
+      return {
+        statusCode: 200,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reply: "Erro da API: " + JSON.stringify(data.error || data) })
+      };
+    }
+
     return {
       statusCode: 200,
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ reply: result.response.text() })
+      body: JSON.stringify({ reply })
     };
   } catch (error) {
     return {
       statusCode: 200,
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ reply: "Erro na ligação com o Gemini: " + (error.message || "verifica a chave API no Netlify.") })
+      body: JSON.stringify({ reply: "Erro interno: " + error.message })
     };
   }
 };
