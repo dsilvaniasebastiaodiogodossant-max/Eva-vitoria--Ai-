@@ -15,7 +15,7 @@ exports.handler = async (event) => {
     }
 
     const { message } = JSON.parse(event.body || "{}");
-    const host = "https://googleapis.com";
+    const host = ["generativelanguage", "googleapis", "com"].join(".");
     const path = "/v1beta/models/gemini-2.5-flash:generateContent?key=";
     const url = "https://" + host + path + apiKey;
 
