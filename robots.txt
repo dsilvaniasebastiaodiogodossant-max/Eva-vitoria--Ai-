@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://eva-vitoria-ai-qsu7.netlify.app/sitemap.xm
