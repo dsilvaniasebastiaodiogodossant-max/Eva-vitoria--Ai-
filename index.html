@@ -7,274 +7,319 @@
   <style>
     :root {
       --bg: #070709;
-      --card: #111116;
-      --gold: #d4af37;
-      --gold-light: #f5d77f;
+      --card: #121114;
+      --card-glass: rgba(24, 21, 22, 0.92);
+      --gold: #e2b842;
+      --gold-soft: #f5d87a;
       --red: #b91c1c;
+      --red-dark: #7f1d1d;
       --text: #f5f5f5;
+      --muted: #a8a29e;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      background: radial-gradient(circle at top, #220909 0%, var(--bg) 65%);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at top center, rgba(185, 28, 28, 0.22) 0%, transparent 55%),
+        repeating-linear-gradient(45deg, rgba(226, 184, 66, 0.03) 0px, rgba(226, 184, 66, 0.03) 2px, transparent 2px, transparent 14px),
+        repeating-linear-gradient(-45deg, rgba(226, 184, 66, 0.03) 0px, rgba(226, 184, 66, 0.03) 2px, transparent 2px, transparent 14px);
       color: var(--text);
       min-height: 100vh;
       display: flex;
+      justify-content: center;
+      padding: 18px 14px 32px;
+    }
+    .app {
+      width: 100%;
+      max-width: 540px;
+      display: flex;
       flex-direction: column;
-      align-items: center;
-      padding: 12px;
+      gap: 14px;
     }
     header {
       text-align: center;
-      margin: 8px 0 14px;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
-      padding-bottom: 12px;
-      width: 100%;
-      max-width: 760px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 6px;
+    }
+    .emblem {
+      width: 72px;
+      height: 56px;
+      filter: drop-shadow(0 0 12px rgba(226, 184, 66, 0.45));
     }
     header h1 {
       color: var(--gold);
-      letter-spacing: 2px;
-      font-size: 1.55rem;
+      font-size: 1.85rem;
+      letter-spacing: 2.5px;
+      font-weight: 800;
       text-transform: uppercase;
     }
-    header p {
-      color: var(--gold-light);
-      font-size: 0.8rem;
-      margin-top: 4px;
-      letter-spacing: 1px;
+    header .subtitle {
+      color: #e7e5e4;
+      font-size: 0.78rem;
+      letter-spacing: 0.8px;
+      line-height: 1.4;
+      max-width: 420px;
     }
-    .status-bar {
+    .online-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-top: 6px;
-      font-size: 0.75rem;
+      background: rgba(22, 101, 52, 0.35);
+      border: 1px solid rgba(34, 197, 94, 0.5);
       color: #86efac;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-top: 2px;
     }
-    .dot {
-      width: 8px;
-      height: 8px;
+    .online-dot {
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: #22c55e;
       box-shadow: 0 0 8px #22c55e;
     }
-    .chat-container {
-      width: 100%;
-      max-width: 760px;
-      background: var(--card);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      border-radius: 16px;
-      display: flex;
-      flex-direction: column;
-      height: 78vh;
-      overflow: hidden;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75);
+    .tagline {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 2px;
     }
-    .suggestions {
-      display: flex;
-      gap: 8px;
-      padding: 10px 12px;
-      overflow-x: auto;
-      background: #0c0c10;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    .grid-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
-    .suggestions button {
-      background: rgba(212, 175, 55, 0.12);
-      color: var(--gold-light);
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      white-space: nowrap;
+    .cat-card {
+      background: var(--card-glass);
+      border: 1px solid rgba(226, 184, 66, 0.32);
+      border-radius: 14px;
+      padding: 13px 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      text-align: left;
       cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
     }
-    .suggestions button:hover {
-      background: var(--gold);
-      color: #000;
+    .cat-card:hover {
+      border-color: var(--gold);
+      background: rgba(38, 32, 26, 0.96);
+      transform: translateY(-2px);
     }
-    #messages {
-      flex: 1;
-      padding: 16px;
-      overflow-y: auto;
+    .cat-icon {
+      font-size: 1.25rem;
+      line-height: 1;
+      margin-top: 2px;
+    }
+    .cat-title {
+      color: #f5f5f4;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 2px;
+    }
+    .cat-desc {
+      color: var(--muted);
+      font-size: 0.76rem;
+      line-height: 1.3;
+    }
+    .chat-box {
+      background: var(--card-glass);
+      border: 1px solid rgba(226, 184, 66, 0.28);
+      border-radius: 18px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+    }
+    #messages {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 190px;
+      max-height: 310px;
+      overflow-y: auto;
+      padding-right: 4px;
     }
     .msg {
-      max-width: 84%;
-      padding: 12px 15px;
+      padding: 12px 14px;
       border-radius: 14px;
-      line-height: 1.5;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+      line-height: 1.48;
       white-space: pre-wrap;
       word-wrap: break-word;
     }
-    .msg.user {
-      align-self: flex-end;
-      background: linear-gradient(135deg, var(--red), #7f1d1d);
-      color: #fff;
-      border-bottom-right-radius: 4px;
-    }
     .msg.bot {
+      background: #1c191a;
+      color: #f5f5f4;
       align-self: flex-start;
-      background: #1a1a22;
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      color: var(--text);
-      border-bottom-left-radius: 4px;
+      max-width: 90%;
+      border-left: 3px solid var(--gold);
+      border-top: 1px solid rgba(226, 184, 66, 0.18);
     }
-    .controls {
+    .msg.user {
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      color: #fff;
+      align-self: flex-end;
+      max-width: 84%;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .selectors {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-top: 4px;
+      border-top: 1px solid rgba(226, 184, 66, 0.15);
+    }
+    .sel-group {
       display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .sel-group label {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    select {
+      width: 100%;
+      background: #181516;
+      color: #f5f5f4;
+      border: 1px solid rgba(226, 184, 66, 0.28);
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      outline: none;
+    }
+    .input-bar {
+      display: flex;
+      align-items: center;
       gap: 6px;
-      padding: 10px;
-      background: #0c0c10;
-      border-top: 1px solid rgba(212, 175, 55, 0.25);
+      background: #151213;
+      border: 1px solid rgba(226, 184, 66, 0.35);
+      border-radius: 14px;
+      padding: 6px 8px;
+    }
+    .wave-btn, .mic-btn {
+      background: transparent;
+      color: var(--gold);
+      border: none;
+      padding: 6px 7px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mic-btn.recording {
+      background: var(--red);
+      color: #fff;
     }
     input {
       flex: 1;
       min-width: 0;
-      background: #181820;
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      color: #fff;
-      padding: 11px 12px;
-      border-radius: 10px;
-      outline: none;
-      font-size: 0.95rem;
-    }
-    button.icon-btn {
-      background: #1f1f28;
-      color: var(--gold);
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      padding: 0 11px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 1rem;
-    }
-    button.icon-btn.recording {
-      background: var(--red);
-      color: #fff;
-      border-color: #ef4444;
-    }
-    button.action {
-      background: linear-gradient(135deg, var(--gold), #b48a1e);
-      color: #000;
-      font-weight: 700;
+      background: transparent;
       border: none;
-      padding: 0 15px;
+      color: #fff;
+      padding: 8px 6px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    input::placeholder {
+      color: #78716c;
+    }
+    .send-btn {
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      color: #fff;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 9px 15px;
       border-radius: 10px;
       cursor: pointer;
+      font-size: 0.86rem;
+    }
+    .send-btn:hover {
+      filter: brightness(1.1);
+    }
+    footer {
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>EVA VITÓRIA AI</h1>
-    <p>AI ANGOLANA EVA • FUNDADA POR SILVÂNIA SEBASTIÃO DIOGO DOS SANTOS</p>
-    <div class="status-bar"><span class="dot"></span> Online • Inteligência Artificial de Angola</div>
-  </header>
+  <div class="app">
+    <header>
+      <svg class="emblem" viewBox="0 0 120 90" fill="none" xmlns="http://w3.org">
+        <path d="M22 52L36 22L60 44L84 22L98 52" stroke="#e2b842" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M36 52L60 16L84 52" stroke="#f5d87a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="20" y1="68" x2="20" y2="74" stroke="#e2b842" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="30" y1="63" x2="30" y2="79" stroke="#e2b842" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="40" y1="58" x2="40" y2="84" stroke="#e2b842" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="50" y1="62" x2="50" y2="80" stroke="#e2b842" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="60" y1="54" x2="60" y2="88" stroke="#f5d87a" stroke-width="4" stroke-linecap="round"/>
+        <line x1="70" y1="62" x2="70" y2="80" stroke="#e2b842" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="80" y1="58" x2="80" y2="84" stroke="#e2b842" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="90" y1="63" x2="90" y2="79" stroke="#e2b842" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="100" y1="68" x2="100" y2="74" stroke="#e2b842" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
 
-  <div class="chat-container">
-    <div class="suggestions">
-      <button onclick="perguntarRapido('Quem fundou a Eva Vitória AI?')">Quem fundou?</button>
-      <button onclick="perguntarRapido('Quem és tu e o que é a AI Angolana Eva?')">AI Angolana Eva</button>
-      <button onclick="perguntarRapido('Ensina-me saudações básicas em Kimbundu, Umbundu e Kikongo.')">Línguas Nacionais</button>
-      <button onclick="perguntarRapido('Dá-me 3 ideias de negócios lucrativos para começar em Angola.')">Ideias de Negócio</button>
+      <h1>EVA VITÓRIA AI</h1>
+      <p class="subtitle">AI ANGOLANA EVA • FUNDADA POR SILVÂNIA SEBASTIÃO DIOGO DOS SANTOS</p>
+      <div class="online-pill"><span class="online-dot"></span> ONLINE</div>
+      <p class="tagline">Tecnologia com identidade africana 🇦🇴 • Ndongo &amp; Matamba Heritage</p>
+    </header>
+
+    <div class="grid-cards">
+      <button class="cat-card" onclick="enviarCategoria('Ajuda-me a estudar e resume um tema importante para estudantes em Angola.')">
+        <span class="cat-icon">📚</span>
+        <div>
+          <div class="cat-title">Estudante</div>
+          <div class="cat-desc">Aprender e estudar</div>
+        </div>
+      </button>
+
+      <button class="cat-card" onclick="enviarCategoria('Dá-me 3 ideias práticas de negócios lucrativos para empreender em Angola.')">
+        <span class="cat-icon">💼</span>
+        <div>
+          <div class="cat-title">Empreendedor</div>
+          <div class="cat-desc">Ideias para negócios</div>
+        </div>
+      </button>
+
+      <button class="cat-card" onclick="enviarCategoria('Ensina-me saudações e expressões úteis em Kimbundu, Umbundu e Kikongo.')">
+        <span class="cat-icon">🌍</span>
+        <div>
+          <div class="cat-title">Línguas Nacionais</div>
+          <div class="cat-desc">Tradução e cultura</div>
+        </div>
+      </button>
+
+      <button class="cat-card" onclick="enviarCategoria('Explica-me como usar inteligência artificial e ferramentas digitais no dia a dia.')">
+        <span class="cat-icon">💡</span>
+        <div>
+          <div class="cat-title">Tecnologia</div>
+          <div class="cat-desc">Resolver dúvidas</div>
+        </div>
+      </button>
     </div>
 
-    <div id="messages">
-      <div class="msg bot">Olá! Eu sou a <strong>EVA VITÓRIA AI</strong>, a <strong>AI Angolana Eva</strong>, fundada e criada por <strong>Silvânia Sebastião Diogo dos Santos</strong>. Pergunta-me o que quiseres!</div>
-    </div>
+    <section class="chat-box">
+      <div id="messages">
+        <div class="msg bot">Olá! Sou a EVA VITÓRIA AI (AI Angolana Eva), fundada por Silvânia Sebastião Diogo dos Santos. Como posso ajudar-te hoje nos teus estudos, negócios ou línguas nacionais?</div>
+      </div>
 
-    <div class="controls">
-      <button class="icon-btn" id="voiceBtn" onclick="alternarVoz()" title="Ativar/Desativar Voz">🔊</button>
-      <button class="icon-btn" id="micBtn" onclick="ouvirMicrofone()" title="Falar no Microfone">🎤</button>
-      <input type="text" id="userInput" placeholder="Escreve ou fala a tua pergunta..." onkeydown="if(event.key==='Enter') enviarMensagem()" />
-      <button class="action" onclick="enviarMensagem()">Enviar</button>
-    </div>
-  </div>
+      <div class="selectors">
+        <div class="sel-group">
+          <label for="idiomaSelect">Idioma:</label>
+          <select id="idiomaSelect">
+            <option value="Português">Português / Angola</option>
+            <option value="Kimbundu">Kimbundu</option>
 
-  <script>
-    let vozAtiva = true;
-    const historico = [];
-
-    function falar(texto) {
-      if (!vozAtiva || !("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const limpo = texto.replace(/[*#_`]/g, "");
-      const fala = new SpeechSynthesisUtterance(limpo);
-      fala.lang = "pt-PT";
-      fala.rate = 1.02;
-      window.speechSynthesis.speak(fala);
-    }
-
-    function alternarVoz() {
-      vozAtiva = !vozAtiva;
-      document.getElementById("voiceBtn").textContent = vozAtiva ? "🔊" : "🔇";
-      if (!vozAtiva && "speechSynthesis" in window) window.speechSynthesis.cancel();
-    }
-
-    function ouvirMicrofone() {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition) {
-        alert("O teu navegador não suporta reconhecimento de voz. Podes escrever normalmente!");
-        return;
-      }
-      const btn = document.getElementById("micBtn");
-      const rec = new SpeechRecognition();
-      rec.lang = "pt-PT";
-      rec.interimResults = false;
-
-      rec.onstart = () => btn.classList.add("recording");
-      rec.onend = () => btn.classList.remove("recording");
-      rec.onresult = (e) => {
-        const transcricao = e.results[0][0].transcript;
-        document.getElementById("userInput").value = transcricao;
-        enviarMensagem();
-      };
-      rec.start();
-    }
-
-    function adicionarMensagem(texto, tipo) {
-      const div = document.createElement("div");
-      div.className = `msg ${tipo}`;
-      div.textContent = texto;
-      const box = document.getElementById("messages");
-      box.appendChild(div);
-      box.scrollTop = box.scrollHeight;
-      return div;
-    }
-
-    function perguntarRapido(pergunta) {
-      document.getElementById("userInput").value = pergunta;
-      enviarMensagem();
-    }
-
-    async function enviarMensagem() {
-      const input = document.getElementById("userInput");
-      const texto = input.value.trim();
-      if (!texto) return;
-
-      adicionarMensagem(texto, "user");
-      input.value = "";
-
-      const loading = adicionarMensagem("Eva Vitória está a escrever...", "bot");
-
-      try {
-        const res = await fetch("/.netlify/functions/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: texto, history: historico })
-        });
-        const data = await res.json();
-        const resposta = (data.reply || "Não recebi resposta do servidor neste momento.").replace(/\*\*/g, "");
-
-        loading.textContent = resposta;
-        historico.push({ role: "user", text: texto });
-        historico.push({ role: "model", text: resposta });
-        falar(resposta);
-      } catch (err) {
-        loading.textContent = "Falha de ligação. Verifica a tua internet e tenta novamente.";
-      }
-    }
-  </script>
-</body>
-</html>
