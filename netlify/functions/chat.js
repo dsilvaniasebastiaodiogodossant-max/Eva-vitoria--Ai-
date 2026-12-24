@@ -4,17 +4,6 @@ exports.handler = async (event) => {
   }
 
   try {
-    const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey) {
-      return {
-        statusCode: 200,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          reply: "A chave GEMINI_API_KEY ainda não foi configurada nas variáveis do Netlify."
-        })
-      };
-    }
-
     const body = JSON.parse(event.body || "{}");
     const message = (body.message || "").trim();
     const history = Array.isArray(body.history) ? body.history.slice(-10) : [];
@@ -24,6 +13,44 @@ exports.handler = async (event) => {
         statusCode: 200,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ reply: "Escreve ou diz uma pergunta para eu poder ajudar-te." })
+      };
+    }
+
+    const perguntaNormalizada = message
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+
+    const sobreFundadora =
+      perguntaNormalizada.includes("fundou") ||
+      perguntaNormalizada.includes("fundadora") ||
+      perguntaNormalizada.includes("criou") ||
+      perguntaNormalizada.includes("criadora") ||
+      perguntaNormalizada.includes("dona") ||
+      perguntaNormalizada.includes("autora") ||
+      perguntaNormalizada.includes("mentora") ||
+      perguntaNormalizada.includes("quem te fez");
+
+    if (sobreFundadora) {
+      return {
+        statusCode: 200,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          reply:
+            "A EVA VITÓRIA AI e A Marca Vitória foram fundadas e criadas por Silvânia Sebastião Diogo dos Santos. " +
+            "Ela é a fundadora, criadora e mentora por trás deste projeto inovador nascido em Angola para unir inteligência artificial, cultura e soluções práticas para o dia a dia."
+        })
+      };
+    }
+
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) {
+      return {
+        statusCode: 200,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          reply: "A chave GEMINI_API_KEY ainda não foi configurada nas variáveis do Netlify."
+        })
       };
     }
 
@@ -50,12 +77,12 @@ exports.handler = async (event) => {
           parts: [
             {
               text:
-                "Tu és a EVA VITÓRIA AI, a assistente oficial da Marca Vitória, criada em Angola. " +
-                "Respondes sempre em português claro, natural, elegante e acolhedor. " +
-                "Tens profundo conhecimento sobre a cultura, economia, empreendedorismo, educação e línguas nacionais de Angola " +
-                "(Kimbundu, Umbundu, Kikongo, Cokwe, Kwanyama, Ngangela, Fiote, etc.). " +
-                "Quando te pedirem traduções, saudações ou aulas nas línguas nacionais de Angola, ensina com exemplos práticos e pronúncia simples. " +
-                "Mantém as respostas bem estruturadas, úteis e diretas ao ponto."
+                "Tu és a EVA VITÓRIA AI, a assistente virtual oficial da Marca Vitória, criada em Angola. " +
+                "A tua única fundadora, criadora e mentora, bem como fundadora da Marca Vitória, é Silvânia Sebastião Diogo dos Santos. " +
+                "Sempre que alguém perguntar sobre a tua origem, fundação, criação ou autoria, afirma com orgulho que foste fundada e criada por Silvânia Sebastião Diogo dos Santos. " +
+                "Responde sempre em português claro, elegante, natural e acolhedor, sem usar asteriscos duplos no texto. " +
+                "Tens profundo conhecimento sobre Angola, negócios, estudos, tecnologia e línguas nacionais de Angola " +
+                "(Kimbundu, Umbundu, Kikongo, Cokwe, Kwanyama, Ngangela, Fiote, etc.)."
             }
           ]
         },
@@ -93,4 +120,5 @@ exports.handler = async (event) => {
     };
   }
 };
+
 
