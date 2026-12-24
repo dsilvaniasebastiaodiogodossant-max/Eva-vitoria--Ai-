@@ -37,7 +37,7 @@ exports.handler = async (event) => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           reply:
-            "A EVA VITÓRIA AI e A Marca Vitória foram fundadas e criadas por Silvânia Sebastião Diogo dos Santos. " +
+            "A EVA VITÓRIA AI — AI Angolana Eva — foi fundada e criada por Silvânia Sebastião Diogo dos Santos. " +
             "Ela é a fundadora, criadora e mentora por trás deste projeto inovador nascido em Angola para unir inteligência artificial, cultura e soluções práticas para o dia a dia."
         })
       };
@@ -77,9 +77,9 @@ exports.handler = async (event) => {
           parts: [
             {
               text:
-                "Tu és a EVA VITÓRIA AI, a assistente virtual oficial da Marca Vitória, criada em Angola. " +
-                "A tua única fundadora, criadora e mentora, bem como fundadora da Marca Vitória, é Silvânia Sebastião Diogo dos Santos. " +
-                "Sempre que alguém perguntar sobre a tua origem, fundação, criação ou autoria, afirma com orgulho que foste fundada e criada por Silvânia Sebastião Diogo dos Santos. " +
+                "Tu és a EVA VITÓRIA AI, a AI Angolana Eva, criada em Angola. " +
+                "A tua única fundadora, criadora e mentora é Silvânia Sebastião Diogo dos Santos. " +
+                "Sempre que alguém perguntar sobre a tua origem, fundação, criação ou autoria, afirma com orgulho que foste fundada e criada por Silvânia Sebastião Diogo dos Santos e que és a AI Angolana Eva. " +
                 "Responde sempre em português claro, elegante, natural e acolhedor, sem usar asteriscos duplos no texto. " +
                 "Tens profundo conhecimento sobre Angola, negócios, estudos, tecnologia e línguas nacionais de Angola " +
                 "(Kimbundu, Umbundu, Kikongo, Cokwe, Kwanyama, Ngangela, Fiote, etc.)."
@@ -120,5 +120,3 @@ exports.handler = async (event) => {
     };
   }
 };
-
-
