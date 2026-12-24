@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -12,7 +13,6 @@
       --gold-light: #f5d77f;
       --red: #b91c1c;
       --text: #f5f5f5;
-      --muted: #a3a3a3;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body {
@@ -169,20 +169,20 @@
 <body>
   <header>
     <h1>EVA VITÓRIA AI</h1>
-    <p>A MARCA VITÓRIA • INTELIGÊNCIA ARTIFICIAL DE ANGOLA</p>
-    <div class="status-bar"><span class="dot"></span> Online • Pronta para responder</div>
+    <p>A MARCA VITÓRIA • FUNDADA POR SILVÂNIA SEBASTIÃO DIOGO DOS SANTOS</p>
+    <div class="status-bar"><span class="dot"></span> Online • Inteligência Artificial de Angola</div>
   </header>
 
   <div class="chat-container">
     <div class="suggestions">
-      <button onclick="perguntarRapido('Quem és tu e o que é A Marca Vitória?')">Quem é a Eva Vitória?</button>
+      <button onclick="perguntarRapido('Quem fundou a Eva Vitória AI?')">Quem fundou?</button>
+      <button onclick="perguntarRapido('Quem és tu e o que é A Marca Vitória?')">A Marca Vitória</button>
       <button onclick="perguntarRapido('Ensina-me saudações básicas em Kimbundu, Umbundu e Kikongo.')">Línguas Nacionais</button>
       <button onclick="perguntarRapido('Dá-me 3 ideias de negócios lucrativos para começar em Angola.')">Ideias de Negócio</button>
-      <button onclick="perguntarRapido('Ajuda-me a escrever uma mensagem profissional para clientes.')">Criar Texto</button>
     </div>
 
     <div id="messages">
-      <div class="msg bot">Olá! Eu sou a <strong>EVA VITÓRIA AI</strong>, a inteligência da <strong>Marca Vitória</strong>. Pergunta-me o que quiseres sobre negócios, estudos, tecnologia ou línguas nacionais de Angola!</div>
+      <div class="msg bot">Olá! Eu sou a <strong>EVA VITÓRIA AI</strong>, fundada e criada por <strong>Silvânia Sebastião Diogo dos Santos</strong> para representar <strong>A Marca Vitória</strong>. Pergunta-me o que quiseres!</div>
     </div>
 
     <div class="controls">
@@ -266,7 +266,7 @@
           body: JSON.stringify({ message: texto, history: historico })
         });
         const data = await res.json();
-        const resposta = data.reply || "Não recebi resposta do servidor neste momento.";
+        const resposta = (data.reply || "Não recebi resposta do servidor neste momento.").replace(/\*\*/g, "");
 
         loading.textContent = resposta;
         historico.push({ role: "user", text: texto });
