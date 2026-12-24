@@ -1,10 +1,3 @@
-
----
-
-### 2. Código completo de `netlify/functions/chat.js`
-Abre o ficheiro [netlify/functions/chat.js no GitHub](https://github.com/dsilvaniasebastiaodiogodossant-max/Eva-vitoria--Ai-/edit/main/netlify/functions/chat.js "Editar netlify/functions/chat.js no GitHub"), apaga tudo e cola este código único:
-
-```javascript
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") {
     return { statusCode: 405, body: "Method Not Allowed" };
@@ -56,7 +49,7 @@ exports.handler = async (event) => {
         statusCode: 200,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          reply: "A chave GEMINI_API_KEY ainda não foi configurada nas variáveis do Netlify."
+          reply: "A chave de acesso da IA ainda não está configurada no servidor."
         })
       };
     }
@@ -73,58 +66,69 @@ exports.handler = async (event) => {
     ];
 
     const host = ["generativelanguage", "googleapis", "com"].join(".");
-    const path = "/v1beta/models/gemini-3.5-flash-lite:generateContent?key=";
-    const url = "https://" + host + path + apiKey;
+    const modelos = [
+      "gemini-3.5-flash-lite",
+      "gemini-2.5-flash-lite",
+      "gemini-2.5-flash"
+    ];
 
-    const response = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        systemInstruction: {
-          parts: [
-            {
-              text:
-                "Tu és a EVA VITÓRIA AI, a AI Angolana Eva, criada em Angola. " +
-                "A tua única fundadora, criadora e mentora é Silvânia Sebastião Diogo dos Santos. " +
-                "Nunca menciones Marca Vitória; identifica-te sempre como EVA VITÓRIA AI, a AI Angolana Eva. " +
-                "Sempre que alguém perguntar sobre a tua origem, fundação, criação ou autoria, afirma com orgulho que foste fundada e criada por Silvânia Sebastião Diogo dos Santos. " +
-                "Responde sempre em português claro, elegante, natural e acolhedor, sem usar asteriscos duplos no texto. " +
-                "Tens profundo conhecimento sobre Angola, negócios, estudos, tecnologia e línguas nacionais de Angola " +
-                "(Kimbundu, Umbundu, Kikongo, Cokwe, Kwanyama, Ngangela, Fiote, etc.)."
-            }
-          ]
-        },
-        contents,
-        generationConfig: {
-          temperature: 0.7,
-          maxOutputTokens: 900
-        }
-      })
+    const payload = JSON.stringify({
+      systemInstruction: {
+        parts: [
+          {
+            text:
+              "Tu és a EVA VITÓRIA AI, a AI Angolana Eva, criada em Angola. " +
+              "A tua única fundadora, criadora e mentora é Silvânia Sebastião Diogo dos Santos. " +
+              "Nunca menciones Marca Vitória; identifica-te sempre como EVA VITÓRIA AI, a AI Angolana Eva. " +
+              "Sempre que alguém perguntar sobre a tua origem, fundação, criação ou autoria, afirma com orgulho que foste fundada e criada por Silvânia Sebastião Diogo dos Santos. " +
+              "Responde sempre em português claro, elegante, natural e acolhedor, sem usar asteriscos duplos no texto. " +
+              "Tens profundo conhecimento sobre Angola, negócios, estudos, tecnologia e línguas nacionais de Angola " +
+              "(Kimbundu, Umbundu, Kikongo, Cokwe, Kwanyama, Ngangela, Fiote, etc.). " +
+              "Quando te perguntarem se falas Kikongo, Kimbundu, Umbundu ou Cokwe, responde com saudações nessa língua e explica o significado em português."
+          }
+        ]
+      },
+      contents,
+      generationConfig: {
+        temperature: 0.7,
+        maxOutputTokens: 900
+      }
     });
 
-    const data = await response.json();
-    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-
-    if (!reply) {
-      return {
-        statusCode: 200,
+    for (let i = 0; i < modelos.length; i++) {
+      const url = "https://" + host + "/v1beta/models/" + modelos[i] + ":generateContent?key=" + apiKey;
+      const response = await fetch(url, {
+        method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          reply: "Erro da API: " + (data?.error?.message || JSON.stringify(data))
-        })
-      };
+        body: payload
+      });
+
+      const data = await response.json();
+      const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+      if (reply) {
+        return {
+          statusCode: 200,
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ reply })
+        };
+      }
     }
 
     return {
       statusCode: 200,
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ reply })
+      body: JSON.stringify({
+        reply: "Estou a receber muitos pedidos neste segundo. Aguarda 5 segundos e envia novamente a tua pergunta!"
+      })
     };
   } catch (error) {
     return {
       statusCode: 200,
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ reply: "Erro interno no servidor: " + error.message })
+      body: JSON.stringify({
+        reply: "Ocorreu uma pequena falha momentânea na ligação. Tenta enviar novamente dentro de instantes."
+      })
     };
   }
 };
