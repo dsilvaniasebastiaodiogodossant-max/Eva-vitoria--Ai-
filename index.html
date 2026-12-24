@@ -7,10 +7,8 @@
   <style>
     :root {
       --bg: #070709;
-      --card: #121114;
       --card-glass: rgba(24, 21, 22, 0.92);
       --gold: #e2b842;
-      --gold-soft: #f5d87a;
       --red: #b91c1c;
       --red-dark: #7f1d1d;
       --text: #f5f5f5;
@@ -29,235 +27,41 @@
       justify-content: center;
       padding: 18px 14px 32px;
     }
-    .app {
-      width: 100%;
-      max-width: 540px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    header {
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      padding-bottom: 6px;
-    }
-    .emblem {
-      width: 72px;
-      height: 56px;
-      filter: drop-shadow(0 0 12px rgba(226, 184, 66, 0.45));
-    }
-    header h1 {
-      color: var(--gold);
-      font-size: 1.85rem;
-      letter-spacing: 2.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-    }
-    header .subtitle {
-      color: #e7e5e4;
-      font-size: 0.78rem;
-      letter-spacing: 0.8px;
-      line-height: 1.4;
-      max-width: 420px;
-    }
-    .online-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(22, 101, 52, 0.35);
-      border: 1px solid rgba(34, 197, 94, 0.5);
-      color: #86efac;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-top: 2px;
-    }
-    .online-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 8px #22c55e;
-    }
-    .tagline {
-      color: var(--muted);
-      font-size: 0.8rem;
-      margin-top: 2px;
-    }
-    .grid-cards {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .cat-card {
-      background: var(--card-glass);
-      border: 1px solid rgba(226, 184, 66, 0.32);
-      border-radius: 14px;
-      padding: 13px 12px;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      text-align: left;
-      cursor: pointer;
-      transition: transform 0.15s, border-color 0.15s, background 0.15s;
-    }
-    .cat-card:hover {
-      border-color: var(--gold);
-      background: rgba(38, 32, 26, 0.96);
-      transform: translateY(-2px);
-    }
-    .cat-icon {
-      font-size: 1.25rem;
-      line-height: 1;
-      margin-top: 2px;
-    }
-    .cat-title {
-      color: #f5f5f4;
-      font-weight: 700;
-      font-size: 0.9rem;
-      margin-bottom: 2px;
-    }
-    .cat-desc {
-      color: var(--muted);
-      font-size: 0.76rem;
-      line-height: 1.3;
-    }
-    .chat-box {
-      background: var(--card-glass);
-      border: 1px solid rgba(226, 184, 66, 0.28);
-      border-radius: 18px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
-    }
-    #messages {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      min-height: 190px;
-      max-height: 310px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-    .msg {
-      padding: 12px 14px;
-      border-radius: 14px;
-      font-size: 0.92rem;
-      line-height: 1.48;
-      white-space: pre-wrap;
-      word-wrap: break-word;
-    }
-    .msg.bot {
-      background: #1c191a;
-      color: #f5f5f4;
-      align-self: flex-start;
-      max-width: 90%;
-      border-left: 3px solid var(--gold);
-      border-top: 1px solid rgba(226, 184, 66, 0.18);
-    }
-    .msg.user {
-      background: linear-gradient(135deg, var(--red), var(--red-dark));
-      color: #fff;
-      align-self: flex-end;
-      max-width: 84%;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-    .selectors {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      padding-top: 4px;
-      border-top: 1px solid rgba(226, 184, 66, 0.15);
-    }
-    .sel-group {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .sel-group label {
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-    select {
-      width: 100%;
-      background: #181516;
-      color: #f5f5f4;
-      border: 1px solid rgba(226, 184, 66, 0.28);
-      padding: 9px 10px;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      outline: none;
-    }
-    .input-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: #151213;
-      border: 1px solid rgba(226, 184, 66, 0.35);
-      border-radius: 14px;
-      padding: 6px 8px;
-    }
-    .wave-btn, .mic-btn {
-      background: transparent;
-      color: var(--gold);
-      border: none;
-      padding: 6px 7px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 1.05rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .mic-btn.recording {
-      background: var(--red);
-      color: #fff;
-    }
-    input {
-      flex: 1;
-      min-width: 0;
-      background: transparent;
-      border: none;
-      color: #fff;
-      padding: 8px 6px;
-      font-size: 0.9rem;
-      outline: none;
-    }
-    input::placeholder {
-      color: #78716c;
-    }
-    .send-btn {
-      background: linear-gradient(135deg, #dc2626, #991b1b);
-      color: #fff;
-      font-weight: 700;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 9px 15px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 0.86rem;
-    }
-    .send-btn:hover {
-      filter: brightness(1.1);
-    }
-    footer {
-      text-align: center;
-      font-size: 0.74rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .app { width: 100%; max-width: 540px; display: flex; flex-direction: column; gap: 14px; }
+    header { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; padding-bottom: 6px; }
+    .emblem { width: 72px; height: 56px; filter: drop-shadow(0 0 12px rgba(226, 184, 66, 0.45)); }
+    header h1 { color: var(--gold); font-size: 1.85rem; letter-spacing: 2.5px; font-weight: 800; text-transform: uppercase; }
+    header .subtitle { color: #e7e5e4; font-size: 0.78rem; letter-spacing: 0.8px; line-height: 1.4; max-width: 420px; }
+    .online-pill { display: inline-flex; align-items: center; gap: 6px; background: rgba(22, 101, 52, 0.35); border: 1px solid rgba(34, 197, 94, 0.5); color: #86efac; font-size: 0.72rem; font-weight: 700; letter-spacing: 1px; padding: 4px 12px; border-radius: 999px; margin-top: 2px; }
+    .online-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+    .tagline { color: var(--muted); font-size: 0.8rem; margin-top: 2px; }
+    .grid-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .cat-card { background: var(--card-glass); border: 1px solid rgba(226, 184, 66, 0.32); border-radius: 14px; padding: 13px 12px; display: flex; align-items: flex-start; gap: 10px; text-align: left; cursor: pointer; }
+    .cat-card:hover { border-color: var(--gold); background: rgba(38, 32, 26, 0.96); }
+    .cat-icon { font-size: 1.25rem; line-height: 1; margin-top: 2px; }
+    .cat-title { color: #f5f5f4; font-weight: 700; font-size: 0.9rem; margin-bottom: 2px; }
+    .cat-desc { color: var(--muted); font-size: 0.76rem; line-height: 1.3; }
+    .chat-box { background: var(--card-glass); border: 1px solid rgba(226, 184, 66, 0.28); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7); }
+    #messages { display: flex; flex-direction: column; gap: 10px; min-height: 190px; max-height: 310px; overflow-y: auto; padding-right: 4px; }
+    .msg { padding: 12px 14px; border-radius: 14px; font-size: 0.92rem; line-height: 1.48; white-space: pre-wrap; word-wrap: break-word; }
+    .msg.bot { background: #1c191a; color: #f5f5f4; align-self: flex-start; max-width: 90%; border-left: 3px solid var(--gold); border-top: 1px solid rgba(226, 184, 66, 0.18); }
+    .msg.user { background: linear-gradient(135deg, var(--red), var(--red-dark)); color: #fff; align-self: flex-end; max-width: 84%; }
+    .selectors { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 6px; border-top: 1px solid rgba(226, 184, 66, 0.15); }
+    .sel-group { display: flex; flex-direction: column; gap: 4px; }
+    .sel-group label { font-size: 0.74rem; color: var(--muted); }
+    select { width: 100%; background: #181516; color: #f5f5f4; border: 1px solid rgba(226, 184, 66, 0.28); padding: 9px 10px; border-radius: 10px; font-size: 0.82rem; outline: none; }
+    .input-bar { display: flex; align-items: center; gap: 6px; background: #151213; border: 1px solid rgba(226, 184, 66, 0.35); border-radius: 14px; padding: 6px 8px; }
+    .wave-btn, .mic-btn { background: transparent; color: var(--gold); border: none; padding: 6px 7px; border-radius: 8px; cursor: pointer; font-size: 1.05rem; }
+    .mic-btn.recording { background: var(--red); color: #fff; }
+    input { flex: 1; min-width: 0; background: transparent; border: none; color: #fff; padding: 8px 6px; font-size: 0.9rem; outline: none; }
+    .send-btn { background: linear-gradient(135deg, #dc2626, #991b1b); color: #fff; font-weight: 700; border: 1px solid rgba(255, 255, 255, 0.15); padding: 9px 15px; border-radius: 10px; cursor: pointer; font-size: 0.86rem; }
+    footer { text-align: center; font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
   </style>
 </head>
 <body>
   <div class="app">
     <header>
-      <svg class="emblem" viewBox="0 0 120 90" fill="none" xmlns="http://w3.org">
+      <svg class="emblem" viewBox="0 0 120 90" fill="none">
         <path d="M22 52L36 22L60 44L84 22L98 52" stroke="#e2b842" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M36 52L60 16L84 52" stroke="#f5d87a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
         <line x1="20" y1="68" x2="20" y2="74" stroke="#e2b842" stroke-width="3.5" stroke-linecap="round"/>
@@ -270,7 +74,6 @@
         <line x1="90" y1="63" x2="90" y2="79" stroke="#e2b842" stroke-width="3.5" stroke-linecap="round"/>
         <line x1="100" y1="68" x2="100" y2="74" stroke="#e2b842" stroke-width="3.5" stroke-linecap="round"/>
       </svg>
-
       <h1>EVA VITÓRIA AI</h1>
       <p class="subtitle">AI ANGOLANA EVA • FUNDADA POR SILVÂNIA SEBASTIÃO DIOGO DOS SANTOS</p>
       <div class="online-pill"><span class="online-dot"></span> ONLINE</div>
@@ -280,34 +83,19 @@
     <div class="grid-cards">
       <button class="cat-card" onclick="enviarCategoria('Ajuda-me a estudar e resume um tema importante para estudantes em Angola.')">
         <span class="cat-icon">📚</span>
-        <div>
-          <div class="cat-title">Estudante</div>
-          <div class="cat-desc">Aprender e estudar</div>
-        </div>
+        <div><div class="cat-title">Estudante</div><div class="cat-desc">Aprender e estudar</div></div>
       </button>
-
       <button class="cat-card" onclick="enviarCategoria('Dá-me 3 ideias práticas de negócios lucrativos para empreender em Angola.')">
         <span class="cat-icon">💼</span>
-        <div>
-          <div class="cat-title">Empreendedor</div>
-          <div class="cat-desc">Ideias para negócios</div>
-        </div>
+        <div><div class="cat-title">Empreendedor</div><div class="cat-desc">Ideias para negócios</div></div>
       </button>
-
       <button class="cat-card" onclick="enviarCategoria('Ensina-me saudações e expressões úteis em Kimbundu, Umbundu e Kikongo.')">
         <span class="cat-icon">🌍</span>
-        <div>
-          <div class="cat-title">Línguas Nacionais</div>
-          <div class="cat-desc">Tradução e cultura</div>
-        </div>
+        <div><div class="cat-title">Línguas Nacionais</div><div class="cat-desc">Tradução e cultura</div></div>
       </button>
-
       <button class="cat-card" onclick="enviarCategoria('Explica-me como usar inteligência artificial e ferramentas digitais no dia a dia.')">
         <span class="cat-icon">💡</span>
-        <div>
-          <div class="cat-title">Tecnologia</div>
-          <div class="cat-desc">Resolver dúvidas</div>
-        </div>
+        <div><div class="cat-title">Tecnologia</div><div class="cat-desc">Resolver dúvidas</div></div>
       </button>
     </div>
 
@@ -322,4 +110,43 @@
           <select id="idiomaSelect">
             <option value="Português">Português / Angola</option>
             <option value="Kimbundu">Kimbundu</option>
+            <option value="Umbundu">Umbundu</option>
+            <option value="Kikongo">Kikongo</option>
+            <option value="Cokwe">Cokwe</option>
+          </select>
+        </div>
+        <div class="sel-group">
+          <label for="vozSelect">Assistente de Voz:</label>
+          <select id="vozSelect" onchange="atualizarVoz()">
+            <option value="ativa">Ativada 🔊</option>
+            <option value="desativada">Silencioso 🔇</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="input-bar">
+        <button class="wave-btn" id="waveBtn" onclick="alternarVozBotao()" title="Voz">🔊</button>
+        <button class="mic-btn" id="micBtn" onclick="ouvirMicrofone()" title="Microfone">🎤</button>
+        <input type="text" id="userInput" placeholder="Escreve a tua pergunta..." onkeydown="if(event.key==='Enter') enviarMensagem()" />
+        <button class="send-btn" onclick="enviarMensagem()">Enviar</button>
+      </div>
+    </section>
+
+    <footer>© EVA VITÓRIA AI • Silvânia Sebastião Diogo dos Santos</footer>
+  </div>
+
+  <script>
+    let vozAtiva = true;
+    const historico = [];
+
+    function atualizarVoz() {
+      vozAtiva = document.getElementById("vozSelect").value === "ativa";
+      document.getElementById("waveBtn").textContent = vozAtiva ? "🔊" : "🔇";
+      if (!vozAtiva && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function alternarVozBotao() {
+      vozAtiva = !vozAtiva;
+      document.getElementById("vozSelect").value = vozAtiva ? "ativa" : "desativada";
+
 
