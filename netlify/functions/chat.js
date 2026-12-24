@@ -1,4 +1,3 @@
-
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") {
     return { statusCode: 405, body: "Method Not Allowed" };
@@ -10,13 +9,37 @@ exports.handler = async (event) => {
       return {
         statusCode: 200,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ reply: "Aviso: Chave GEMINI_API_KEY não configurada no Netlify." })
+        body: JSON.stringify({
+          reply: "A chave GEMINI_API_KEY ainda não foi configurada nas variáveis do Netlify."
+        })
       };
     }
 
-    const { message } = JSON.parse(event.body || "{}");
+    const body = JSON.parse(event.body || "{}");
+    const message = (body.message || "").trim();
+    const history = Array.isArray(body.history) ? body.history.slice(-10) : [];
+
+    if (!message) {
+      return {
+        statusCode: 200,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reply: "Escreve ou diz uma pergunta para eu poder ajudar-te." })
+      };
+    }
+
+    const contents = [
+      ...history.map((item) => ({
+        role: item.role === "user" ? "user" : "model",
+        parts: [{ text: String(item.text || "") }]
+      })),
+      {
+        role: "user",
+        parts: [{ text: message }]
+      }
+    ];
+
     const host = ["generativelanguage", "googleapis", "com"].join(".");
-    const path = "/v1beta/models/gemini-2.5-flash:generateContent?key=";
+    const path = "/v1beta/models/gemini-3.5-flash-lite:generateContent?key=";
     const url = "https://" + host + path + apiKey;
 
     const response = await fetch(url, {
@@ -24,9 +47,23 @@ exports.handler = async (event) => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         systemInstruction: {
-          parts: [{ text: "Tu és a EVA VITÓRIA AI, a assistente inteligente da Marca Vitória em Angola. Responde a qualquer pergunta de forma clara, simpática e completa em português, incluindo dúvidas gerais, negócios, estudos e línguas nacionais de Angola (Kimbundu, Umbundu, Kikongo, Cokwe, etc.)." }]
+          parts: [
+            {
+              text:
+                "Tu és a EVA VITÓRIA AI, a assistente oficial da Marca Vitória, criada em Angola. " +
+                "Respondes sempre em português claro, natural, elegante e acolhedor. " +
+                "Tens profundo conhecimento sobre a cultura, economia, empreendedorismo, educação e línguas nacionais de Angola " +
+                "(Kimbundu, Umbundu, Kikongo, Cokwe, Kwanyama, Ngangela, Fiote, etc.). " +
+                "Quando te pedirem traduções, saudações ou aulas nas línguas nacionais de Angola, ensina com exemplos práticos e pronúncia simples. " +
+                "Mantém as respostas bem estruturadas, úteis e diretas ao ponto."
+            }
+          ]
         },
-        contents: [{ role: "user", parts: [{ text: message }] }]
+        contents,
+        generationConfig: {
+          temperature: 0.7,
+          maxOutputTokens: 900
+        }
       })
     });
 
@@ -37,7 +74,9 @@ exports.handler = async (event) => {
       return {
         statusCode: 200,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ reply: "Erro da API: " + JSON.stringify(data.error || data) })
+        body: JSON.stringify({
+          reply: "Erro da API: " + (data?.error?.message || JSON.stringify(data))
+        })
       };
     }
 
@@ -50,7 +89,8 @@ exports.handler = async (event) => {
     return {
       statusCode: 200,
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ reply: "Erro interno: " + error.message })
+      body: JSON.stringify({ reply: "Erro interno no servidor: " + error.message })
     };
   }
 };
+
