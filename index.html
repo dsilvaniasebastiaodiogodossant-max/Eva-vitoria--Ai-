@@ -7,7 +7,7 @@
   <style>
     :root {
       --bg: #070709;
-      --card-glass: rgba(24, 21, 22, 0.92);
+      --card-glass: rgba(24, 21, 22, 0.94);
       --gold: #e2b842;
       --red: #b91c1c;
       --red-dark: #7f1d1d;
@@ -18,7 +18,7 @@
     body {
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at top center, rgba(185, 28, 28, 0.22) 0%, transparent 55%),
+        radial-gradient(circle at top center, rgba(185, 28, 28, 0.24) 0%, transparent 55%),
         repeating-linear-gradient(45deg, rgba(226, 184, 66, 0.03) 0px, rgba(226, 184, 66, 0.03) 2px, transparent 2px, transparent 14px),
         repeating-linear-gradient(-45deg, rgba(226, 184, 66, 0.03) 0px, rgba(226, 184, 66, 0.03) 2px, transparent 2px, transparent 14px);
       color: var(--text);
@@ -28,20 +28,20 @@
       padding: 18px 14px 32px;
     }
     .app { width: 100%; max-width: 540px; display: flex; flex-direction: column; gap: 14px; }
-    header { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; padding-bottom: 6px; }
-    .emblem { width: 72px; height: 56px; filter: drop-shadow(0 0 12px rgba(226, 184, 66, 0.45)); }
+    header { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; padding-bottom: 4px; }
+    .emblem { width: 74px; height: 58px; filter: drop-shadow(0 0 12px rgba(226, 184, 66, 0.45)); }
     header h1 { color: var(--gold); font-size: 1.85rem; letter-spacing: 2.5px; font-weight: 800; text-transform: uppercase; }
-    header .subtitle { color: #e7e5e4; font-size: 0.78rem; letter-spacing: 0.8px; line-height: 1.4; max-width: 420px; }
+    header .subtitle { color: #e7e5e4; font-size: 0.78rem; letter-spacing: 0.8px; line-height: 1.4; max-width: 440px; }
     .online-pill { display: inline-flex; align-items: center; gap: 6px; background: rgba(22, 101, 52, 0.35); border: 1px solid rgba(34, 197, 94, 0.5); color: #86efac; font-size: 0.72rem; font-weight: 700; letter-spacing: 1px; padding: 4px 12px; border-radius: 999px; margin-top: 2px; }
     .online-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px #22c55e; }
     .tagline { color: var(--muted); font-size: 0.8rem; margin-top: 2px; }
     .grid-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .cat-card { background: var(--card-glass); border: 1px solid rgba(226, 184, 66, 0.32); border-radius: 14px; padding: 13px 12px; display: flex; align-items: flex-start; gap: 10px; text-align: left; cursor: pointer; }
+    .cat-card { background: var(--card-glass); border: 1px solid rgba(226, 184, 66, 0.35); border-radius: 14px; padding: 13px 12px; display: flex; align-items: flex-start; gap: 10px; text-align: left; cursor: pointer; }
     .cat-card:hover { border-color: var(--gold); background: rgba(38, 32, 26, 0.96); }
     .cat-icon { font-size: 1.25rem; line-height: 1; margin-top: 2px; }
     .cat-title { color: #f5f5f4; font-weight: 700; font-size: 0.9rem; margin-bottom: 2px; }
     .cat-desc { color: var(--muted); font-size: 0.76rem; line-height: 1.3; }
-    .chat-box { background: var(--card-glass); border: 1px solid rgba(226, 184, 66, 0.28); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7); }
+    .chat-box { background: var(--card-glass); border: 1px solid rgba(226, 184, 66, 0.3); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7); }
     #messages { display: flex; flex-direction: column; gap: 10px; min-height: 190px; max-height: 310px; overflow-y: auto; padding-right: 4px; }
     .msg { padding: 12px 14px; border-radius: 14px; font-size: 0.92rem; line-height: 1.48; white-space: pre-wrap; word-wrap: break-word; }
     .msg.bot { background: #1c191a; color: #f5f5f4; align-self: flex-start; max-width: 90%; border-left: 3px solid var(--gold); border-top: 1px solid rgba(226, 184, 66, 0.18); }
@@ -93,9 +93,9 @@
         <span class="cat-icon">🌍</span>
         <div><div class="cat-title">Línguas Nacionais</div><div class="cat-desc">Tradução e cultura</div></div>
       </button>
-      <button class="cat-card" onclick="enviarCategoria('Explica-me como usar inteligência artificial e ferramentas digitais no dia a dia.')">
-        <span class="cat-icon">💡</span>
-        <div><div class="cat-title">Tecnologia</div><div class="cat-desc">Resolver dúvidas</div></div>
+      <button class="cat-card" onclick="enviarCategoria('Quem fundou a Eva Vitória AI e o que é a AI Angolana Eva?')">
+        <span class="cat-icon">👑</span>
+        <div><div class="cat-title">Fundadora</div><div class="cat-desc">História e criação</div></div>
       </button>
     </div>
 
@@ -148,5 +148,3 @@
     function alternarVozBotao() {
       vozAtiva = !vozAtiva;
       document.getElementById("vozSelect").value = vozAtiva ? "ativa" : "desativada";
-
-
