@@ -1,3 +1,10 @@
+
+---
+
+### 2. Código completo de `netlify/functions/chat.js`
+Abre o ficheiro [netlify/functions/chat.js no GitHub](https://github.com/dsilvaniasebastiaodiogodossant-max/Eva-vitoria--Ai-/edit/main/netlify/functions/chat.js "Editar netlify/functions/chat.js no GitHub"), apaga tudo e cola este código único:
+
+```javascript
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") {
     return { statusCode: 405, body: "Method Not Allowed" };
