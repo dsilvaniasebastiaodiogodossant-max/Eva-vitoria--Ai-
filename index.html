@@ -6,62 +6,77 @@
   <title>EVA VITÓRIA AI — A Marca Vitória</title>
   <style>
     :root {
-      --bg: #08080a;
-      --card: #121216;
+      --bg: #070709;
+      --card: #111116;
       --gold: #d4af37;
-      --gold-light: #f3d06b;
+      --gold-light: #f5d77f;
       --red: #b91c1c;
       --text: #f5f5f5;
       --muted: #a3a3a3;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      background: radial-gradient(circle at top, #1b0a0a 0%, var(--bg) 60%);
+      background: radial-gradient(circle at top, #220909 0%, var(--bg) 65%);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 16px;
+      padding: 12px;
     }
     header {
       text-align: center;
-      margin: 12px 0 20px;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
-      padding-bottom: 14px;
+      margin: 8px 0 14px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      padding-bottom: 12px;
       width: 100%;
-      max-width: 720px;
+      max-width: 760px;
     }
     header h1 {
       color: var(--gold);
       letter-spacing: 2px;
-      font-size: 1.7rem;
+      font-size: 1.55rem;
       text-transform: uppercase;
     }
     header p {
       color: var(--gold-light);
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       margin-top: 4px;
       letter-spacing: 1px;
     }
+    .status-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 0.75rem;
+      color: #86efac;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
     .chat-container {
       width: 100%;
-      max-width: 720px;
+      max-width: 760px;
       background: var(--card);
       border: 1px solid rgba(212, 175, 55, 0.35);
       border-radius: 16px;
       display: flex;
       flex-direction: column;
-      height: 75vh;
+      height: 78vh;
       overflow: hidden;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75);
     }
     .suggestions {
       display: flex;
       gap: 8px;
-      padding: 12px;
+      padding: 10px 12px;
       overflow-x: auto;
-      background: #0d0d10;
+      background: #0c0c10;
       border-bottom: 1px solid rgba(212, 175, 55, 0.2);
     }
     .suggestions button {
@@ -70,7 +85,7 @@
       border: 1px solid rgba(212, 175, 55, 0.4);
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       white-space: nowrap;
       cursor: pointer;
     }
@@ -87,11 +102,13 @@
       gap: 12px;
     }
     .msg {
-      max-width: 82%;
+      max-width: 84%;
       padding: 12px 15px;
       border-radius: 14px;
-      line-height: 1.45;
+      line-height: 1.5;
       font-size: 0.95rem;
+      white-space: pre-wrap;
+      word-wrap: break-word;
     }
     .msg.user {
       align-self: flex-end;
@@ -101,41 +118,49 @@
     }
     .msg.bot {
       align-self: flex-start;
-      background: #1c1c22;
+      background: #1a1a22;
       border: 1px solid rgba(212, 175, 55, 0.3);
       color: var(--text);
       border-bottom-left-radius: 4px;
     }
     .controls {
       display: flex;
-      gap: 8px;
-      padding: 12px;
-      background: #0d0d10;
+      gap: 6px;
+      padding: 10px;
+      background: #0c0c10;
       border-top: 1px solid rgba(212, 175, 55, 0.25);
     }
     input {
       flex: 1;
-      background: #18181f;
+      min-width: 0;
+      background: #181820;
       border: 1px solid rgba(212, 175, 55, 0.35);
       color: #fff;
-      padding: 12px;
+      padding: 11px 12px;
       border-radius: 10px;
       outline: none;
+      font-size: 0.95rem;
+    }
+    button.icon-btn {
+      background: #1f1f28;
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      padding: 0 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    button.icon-btn.recording {
+      background: var(--red);
+      color: #fff;
+      border-color: #ef4444;
     }
     button.action {
       background: linear-gradient(135deg, var(--gold), #b48a1e);
       color: #000;
       font-weight: 700;
       border: none;
-      padding: 0 16px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-    button.voice-toggle {
-      background: #1f1f27;
-      color: var(--gold);
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      padding: 0 12px;
+      padding: 0 15px;
       border-radius: 10px;
       cursor: pointer;
     }
@@ -144,65 +169,69 @@
 <body>
   <header>
     <h1>EVA VITÓRIA AI</h1>
-    <p>A MARCA VITÓRIA • ASSISTENTE INTELIGENTE</p>
+    <p>A MARCA VITÓRIA • INTELIGÊNCIA ARTIFICIAL DE ANGOLA</p>
+    <div class="status-bar"><span class="dot"></span> Online • Pronta para responder</div>
   </header>
 
   <div class="chat-container">
-    <!-- Perguntas rápidas clicáveis -->
     <div class="suggestions">
-      <button onclick="perguntarRapido('Quem é a Eva Vitória AI?')">Quem é a Eva Vitória?</button>
-      <button onclick="perguntarRapido('O que é A Marca Vitória?')">A Marca Vitória</button>
-      <button onclick="perguntarRapido('Como podes ajudar-me hoje?')">Como podes ajudar?</button>
-      <button onclick="perguntarRapido('Quais são os vossos serviços?')">Serviços</button>
+      <button onclick="perguntarRapido('Quem és tu e o que é A Marca Vitória?')">Quem é a Eva Vitória?</button>
+      <button onclick="perguntarRapido('Ensina-me saudações básicas em Kimbundu, Umbundu e Kikongo.')">Línguas Nacionais</button>
+      <button onclick="perguntarRapido('Dá-me 3 ideias de negócios lucrativos para começar em Angola.')">Ideias de Negócio</button>
+      <button onclick="perguntarRapido('Ajuda-me a escrever uma mensagem profissional para clientes.')">Criar Texto</button>
     </div>
 
     <div id="messages">
-      <div class="msg bot">Olá! Eu sou a <strong>EVA VITÓRIA AI</strong>, a inteligência da <strong>Marca Vitória</strong>. Escolhe uma pergunta acima ou escreve a tua dúvida abaixo.</div>
+      <div class="msg bot">Olá! Eu sou a <strong>EVA VITÓRIA AI</strong>, a inteligência da <strong>Marca Vitória</strong>. Pergunta-me o que quiseres sobre negócios, estudos, tecnologia ou línguas nacionais de Angola!</div>
     </div>
 
     <div class="controls">
-      <button class="voice-toggle" id="voiceBtn" onclick="alternarVoz()" title="Ativar/Desativar Voz">🔊</button>
-      <input type="text" id="userInput" placeholder="Escreve a tua pergunta aqui..." onkeydown="if(event.key==='Enter') enviarMensagem()" />
+      <button class="icon-btn" id="voiceBtn" onclick="alternarVoz()" title="Ativar/Desativar Voz">🔊</button>
+      <button class="icon-btn" id="micBtn" onclick="ouvirMicrofone()" title="Falar no Microfone">🎤</button>
+      <input type="text" id="userInput" placeholder="Escreve ou fala a tua pergunta..." onkeydown="if(event.key==='Enter') enviarMensagem()" />
       <button class="action" onclick="enviarMensagem()">Enviar</button>
     </div>
   </div>
 
   <script>
     let vozAtiva = true;
-
-    // Base de Perguntas e Respostas Próprias da Eva Vitória AI
-    const respostasBase = [
-      {
-        chaves: ["quem és", "quem e", "eva vitoria", "eva vitória", "apresenta"],
-        resposta: "Eu sou a EVA VITÓRIA AI, a assistente virtual oficial da Marca Vitória. Fui criada para responder às tuas dúvidas com rapidez, elegância e foco em resultados."
-      },
-      {
-        chaves: ["marca vitoria", "marca vitória", "sobre"],
-        resposta: "A Marca Vitória representa excelência, visão estratégica e inovação digital. Estamos focados em entregar soluções modernas e de alto impacto."
-      },
-      {
-        chaves: ["servicos", "serviços", "ajudar", "fazes"],
-        resposta: "Posso ajudar-te com informações sobre A Marca Vitória, responder a perguntas gerais, dar ideias de negócios, criar textos e apoiar os teus projetos digitais."
-      },
-      {
-        chaves: ["contacto", "contato", "falar", "whatsapp", "email"],
-        resposta: "Para atendimento direto com a equipa da Marca Vitória, envia a tua mensagem por aqui indicando o teu nome e o assunto que pretendes tratar."
-      }
-    ];
+    const historico = [];
 
     function falar(texto) {
       if (!vozAtiva || !("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
-      const fala = new SpeechSynthesisUtterance(texto);
+      const limpo = texto.replace(/[*#_`]/g, "");
+      const fala = new SpeechSynthesisUtterance(limpo);
       fala.lang = "pt-PT";
-      fala.rate = 1.0;
+      fala.rate = 1.02;
       window.speechSynthesis.speak(fala);
     }
 
     function alternarVoz() {
       vozAtiva = !vozAtiva;
       document.getElementById("voiceBtn").textContent = vozAtiva ? "🔊" : "🔇";
-      if (!vozAtiva) window.speechSynthesis.cancel();
+      if (!vozAtiva && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function ouvirMicrofone() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert("O teu navegador não suporta reconhecimento de voz. Podes escrever normalmente!");
+        return;
+      }
+      const btn = document.getElementById("micBtn");
+      const rec = new SpeechRecognition();
+      rec.lang = "pt-PT";
+      rec.interimResults = false;
+
+      rec.onstart = () => btn.classList.add("recording");
+      rec.onend = () => btn.classList.remove("recording");
+      rec.onresult = (e) => {
+        const transcricao = e.results[0][0].transcript;
+        document.getElementById("userInput").value = transcricao;
+        enviarMensagem();
+      };
+      rec.start();
     }
 
     function adicionarMensagem(texto, tipo) {
@@ -220,16 +249,6 @@
       enviarMensagem();
     }
 
-    function procurarRespostaLocal(texto) {
-      const limpo = texto.toLowerCase();
-      for (const item of respostasBase) {
-        if (item.chaves.some(chave => limpo.includes(chave))) {
-          return item.resposta;
-        }
-      }
-      return null;
-    }
-
     async function enviarMensagem() {
       const input = document.getElementById("userInput");
       const texto = input.value.trim();
@@ -238,33 +257,27 @@
       adicionarMensagem(texto, "user");
       input.value = "";
 
-      // 1. Verifica primeiro se existe resposta personalizada da Eva Vitória
-      const respostaLocal = procurarRespostaLocal(texto);
-      if (respostaLocal) {
-        adicionarMensagem(respostaLocal, "bot");
-        falar(respostaLocal);
-        return;
-      }
+      const loading = adicionarMensagem("Eva Vitória está a escrever...", "bot");
 
-      // 2. Se não for pergunta fixa, tenta a IA via Netlify Function
-      const loading = adicionarMensagem("A pensar...", "bot");
       try {
         const res = await fetch("/.netlify/functions/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: texto })
+          body: JSON.stringify({ message: texto, history: historico })
         });
         const data = await res.json();
-        const respostaFinal = data.reply || "Estou em atualização no servidor, mas podes perguntar-me sobre A Marca Vitória ou os nossos serviços!";
-        loading.textContent = respostaFinal;
-        falar(respostaFinal);
-      } catch (e) {
-        const fallback = "De momento estou a responder no modo local da Marca Vitória. Pergunta-me quem sou, o que é a Marca Vitória ou quais são os nossos serviços!";
-        loading.textContent = fallback;
-        falar(fallback);
+        const resposta = data.reply || "Não recebi resposta do servidor neste momento.";
+
+        loading.textContent = resposta;
+        historico.push({ role: "user", text: texto });
+        historico.push({ role: "model", text: resposta });
+        falar(resposta);
+      } catch (err) {
+        loading.textContent = "Falha de ligação. Verifica a tua internet e tenta novamente.";
       }
     }
   </script>
 </body>
 </html>
+
 
